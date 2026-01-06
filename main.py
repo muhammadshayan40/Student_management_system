@@ -1,46 +1,86 @@
-#STUDENT MANAGEEMNET SYSTEM
+#STUDENT MANAGEEMNET SYSTEM, UNIVERSITY LEVELWEISE
 
 class Student:
-    def __init__(self,name, marks):
+    def __init__(self,name,Roll_no, GPs):
         self.name=name
-        self.marks=marks
+        self.Roll_no=Roll_no
+        self.GPs=GPs
+
+#________________________________________________________________________            
+    def GP_calculation(self):
+        creadit_hrs=[4, 3, 3, 3, 2, 2]
+        total_GP=sum(self.GPs)
+        total_CH=sum(creadit_hrs)
+        TOTAL_GPA=(total_GP/total_CH)
+        return TOTAL_GPA
 #_________________________________________________________        
-    def grade_selection(self):
-        perc=self.percentage()
-        if (91<=perc<=100):
-            return"GRADE A"     
+    def get_Scolorships(self):
+        GPA=self.GP_calculation()
+        if (3.7<=GPA<=4.0):
+            return"By behave of your result, you got Rs:20000 Scholarship"     
 
-        elif (81<=perc<=90):
-            return"GRADE B"    
+        elif (3.5<=GPA<=3.7):
+            return"By behave of your result, you got Rs:15000 Scholarship"    
 
-        elif (71<=perc<=80):
-            return"GRADE C"    
+        elif (3.2<=GPA<=3.5):
+            return"By behave of your result, you got Rs:8000 Scholarship"    
 
-        elif (61<=perc<=70):
-            return"GRADE D"     
+        elif (3.0<=GPA<=3.2):
+            return"By behave of your result, you got Rs:5000 Scholarship"     
 
-        elif (51<=perc<=60):
-            return"GRADE E"     
+        elif (2.5<=GPA<=3.0):
+            return"By behave of your result, you got Rs:2500 Scholarship"     
+
+        elif (2.0<=GPA<=2.5):
+            return"By behave of your result, you got No Scholarship"     
     
-        elif (50 < perc):
-            return "Fail"    
+        elif (2.0 < GPA):
+            return "Fail!,By behave of your result, you got  No Scholorship"    
     
         else:
-            return "Invalid marks.\nTry Again!" 
-#________________________________________________________________________            
-    def percentage(self):
-        total=sum(self.marks)
-        percentage=(total/len(self.marks))
-        return percentage
-#________________________________________________________________________
-    def report(self):
-        
-        grade= self.grade_selection()
-        perc= self.percentage()
-        
-        print(f"{self.name} secured {perc:.2f}% and got {grade}")
+            return "Invalid marks.\nTry Again!"     
+#_________________________________________________________        
+    def grade_selection(self):
+        GPA=self.GP_calculation()
+        if (3.7<=GPA<=4.0):
+            return"GRADE A"     
 
+        elif (3.5<=GPA<=3.7):
+            return"GRADE -A"    
+
+        elif (3.2<=GPA<=3.5):
+            return"GRADE B+"    
+
+        elif (3.0<=GPA<=3.2):
+            return"GRADE B"     
+
+        elif (2.5<=GPA<=3.0):
+            return"GRADE C"     
+    
+        elif (2.0<=GPA<=2.5):
+            return "D"    
+    
+        elif (2.0<=GPA):
+            return "No GRADE"    
+    
+        else:
+            return "Invalid marks.\nTry Again!"         
+#________________________________________________________________________
+    def status(self):
+        if(self.GP_calculation()>= 2.0):
+            return "PASS"
+        else:
+            return "FAIL"   
+#________________________________________________________________________
+    def marksheet(self):
+    
+        print(f"NAME :{self.name}")
+        print(f"Status :{self.status()}")
+        print(f"Roll NO :{self.Roll_no}")
+        print(f"GPA Score :{self.GP_calculation():.2f} GPA")
+        print(f"Grade :{self.grade_selection()}")
+        print(f"Scholorship :{self.get_Scolorships()}")
 #________________________________________________________________________
             
-s1=Student("Shayan",[97,87,90,89,77])
-s1.report()      
+student1=Student("SHAYAN","TC-026",[14.8, 9, 7.4, 12, 7.4, 12])  
+student1.marksheet()
